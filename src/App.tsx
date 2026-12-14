@@ -64,7 +64,8 @@ export default function App() {
   const [zOrder,setZOrder]=useState<Record<string,number>>({});
   const [zCounter,setZCounter]=useState(20);
   const [query,setQuery]=useState('');
-  const [showHidden,setShowHidden]=useState(false);\n  const [desktopRefresh,setDesktopRefresh]=useState(0);
+  const [showHidden,setShowHidden]=useState(false);
+  const [desktopRefresh,setDesktopRefresh]=useState(0);
   const [pendingText,setPendingText]=useState<{name:string;content:string;token:number}|null>(null);
   const [pendingImage,setPendingImage]=useState<{name:string;content:string;token:number}|null>(null);
 
