@@ -34,6 +34,16 @@ Build:
 npm run build
 ```
 
+## Deploy
+
+The production site is configured for Cloudflare Pages.
+
+- Production branch: `main`
+- Build command: `npm run build`
+- Build output directory: `dist`
+
+Production URL: https://windows-7-simulator.pages.dev
+
 ## Roadmap
 
 1. Desktop shell, wallpaper treatment, desktop icons, Aero taskbar, Start menu and context menu.
