@@ -134,3 +134,29 @@
 .ie-page{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(#fff,#f1f6fa);color:#5680a0;text-align:center}
 .ie-page h2{margin:0;color:#315f83;font-size:22px;font-weight:400}.ie-page p{margin:0;color:#456a88;font-size:13px}.ie-page small{max-width:380px;color:#8395a5;font-size:10px}
 @media(max-width:600px){.cp-categories{grid-template-columns:1fr}.cp-categories.cp-icons{grid-template-columns:repeat(2,1fr)}.paint-tools{flex-wrap:wrap}.calculator-app{padding:5px;gap:4px}}
+
+/* Windows 7 common Open / Save file picker */
+.win-dialog-backdrop{position:absolute;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:12px;background:#263b4b66;backdrop-filter:blur(1px)}
+.win-file-dialog{width:min(590px,100%);max-height:min(470px,94%);display:flex;flex-direction:column;overflow:hidden;border:1px solid #6f899e;border-radius:6px;background:#f5f8fb;box-shadow:0 12px 35px #152b3c66;color:#263f55;font-size:11px}
+.win-file-dialog>header{height:34px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 9px;background:linear-gradient(#fff,#e7eff6);border-bottom:1px solid #c2d1de;font-size:12px;font-weight:600}
+.win-file-dialog>header button{width:24px;height:22px;border:1px solid transparent;border-radius:3px;background:transparent;color:#36566f}
+.win-file-dialog>header button:hover{border-color:#b4cbdc;background:#e8f4fc}
+.file-dialog-location{height:35px;flex:none;display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid #d5e0e9;background:linear-gradient(#fff,#f0f5f9);color:#365d7c}
+.dialog-location-spacer{flex:1}
+.file-dialog-location button{padding:3px 9px;border:1px solid #bdcbd7;border-radius:3px;background:linear-gradient(#fff,#e7eef4);color:#355a78}
+.file-dialog-list{flex:1;min-height:110px;overflow:auto;background:#fff}
+.file-dialog-head,.file-dialog-list>button{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(85px,.8fr) minmax(70px,.7fr);align-items:center;gap:8px;padding:0 9px}
+.file-dialog-head{height:25px;position:sticky;top:0;background:#f1f5f8;border-bottom:1px solid #d7e0e8;color:#60788c}
+.file-dialog-list>button{width:100%;height:30px;border:0;border-bottom:1px solid #f0f3f6;background:#fff;text-align:left;color:#314d64}
+.file-dialog-list>button:hover{background:#edf6fc}
+.file-dialog-list>button.selected{background:#dceefb;outline:1px solid #9fc8e3;outline-offset:-1px}
+.file-dialog-list>button span:first-child{display:flex;align-items:center;gap:7px;min-width:0}
+.file-dialog-list>button span:first-child svg{flex:none;color:#4b88b5}
+.file-dialog-empty{padding:32px 10px;text-align:center;color:#8395a5}
+.file-dialog-filename{display:grid;grid-template-columns:75px minmax(80px,1fr) 78px 125px;align-items:center;gap:7px;padding:10px;border-top:1px solid #d5e0e9;background:#f5f8fb}
+.file-dialog-filename input,.file-dialog-filename select{width:100%;height:25px;min-width:0;padding:2px 6px;border:1px solid #aebfce;border-radius:2px;background:#fff;color:#2e4b63;font-size:11px}
+.win-file-dialog>footer{height:43px;flex:none;display:flex;align-items:center;justify-content:flex-end;gap:7px;padding:0 10px;border-top:1px solid #d5e0e9;background:#edf3f7}
+.win-file-dialog>footer button{min-width:76px;height:27px;border:1px solid #b5c5d2;border-radius:3px;background:linear-gradient(#fff,#e4edf4);color:#34536d;font-size:11px}
+.win-file-dialog>footer button.dialog-primary{border-color:#79a9ca;background:linear-gradient(#f7fcff,#cde6f8);color:#234e70;font-weight:600}
+.win-file-dialog>footer button:disabled{opacity:.45}
+@media(max-width:520px){.file-dialog-filename{grid-template-columns:65px minmax(60px,1fr)}.file-dialog-filename label:nth-of-type(2),.file-dialog-filename select{display:none}.file-dialog-head,.file-dialog-list>button{grid-template-columns:minmax(0,1fr) 82px}.file-dialog-head span:last-child,.file-dialog-list>button span:last-child{display:none}}
