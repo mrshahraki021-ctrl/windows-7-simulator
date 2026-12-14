@@ -34,3 +34,56 @@
 .window-app-icon .asset-icon{width:18px;height:18px;filter:none}
 .start-programs>button{min-height:43px}
 .desktop-icon{letter-spacing:.05px}
+
+/* Window manager and Explorer refinements */
+.window{min-width:420px;min-height:260px;display:flex;flex-direction:column;transform:none;transition:box-shadow .12s ease}
+.window.focused{box-shadow:0 0 0 1px #ffffffbb inset,0 13px 38px #00142da8,0 0 12px #9edfff66}
+.window-title{flex:none;cursor:move;touch-action:none}
+.window-caption{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.window-controls{flex:none}
+.window-controls button{cursor:pointer}
+.window-controls button:hover{filter:brightness(1.12)}
+.restore-glyph{font-size:13px;line-height:1}
+.window-toolbar{flex:none}
+.window-status{flex:none}
+.window-resize{position:absolute;right:0;bottom:0;width:17px;height:17px;cursor:nwse-resize;touch-action:none}
+.window-resize:after{content:"";position:absolute;right:4px;bottom:4px;width:7px;height:7px;border-right:2px solid #7894aa;border-bottom:2px solid #7894aa}
+.explorer-shell{display:flex;flex:1;min-height:0;flex-direction:column;background:#fff}
+.explorer-command{height:34px;flex:none;display:flex;align-items:center;gap:4px;padding:0 8px;background:linear-gradient(#fff,#eaf1f7);border-bottom:1px solid #d5e0e9}
+.explorer-command button{height:26px;display:flex;align-items:center;gap:5px;padding:0 8px;border:1px solid transparent;border-radius:3px;background:transparent;color:#254966;font-size:11px}
+.explorer-command button:hover{border-color:#a9cce6;background:linear-gradient(#fff,#dceefa)}
+.explorer-navigation{height:38px;flex:none;display:flex;align-items:center;gap:4px;padding:0 8px;background:linear-gradient(#f7fafc,#e8f0f6);border-bottom:1px solid #cbd9e4}
+.explorer-navigation>button{width:26px;height:26px;display:grid;place-items:center;border:1px solid #c5d5e2;border-radius:50%;background:linear-gradient(#fff,#d9e8f3);color:#315c7d}
+.explorer-navigation>button:disabled{opacity:.45}
+.explorer-address{height:26px;flex:1;min-width:80px;display:flex;align-items:center;gap:7px;padding:0 8px;border:1px solid #b9cad8;border-radius:3px;background:#fff;color:#355a79;font-size:11px;overflow:hidden}
+.explorer-address span{white-space:nowrap}
+.explorer-address button{margin-left:auto;border:0;background:transparent;color:#55748d}
+.explorer-search{width:150px;height:26px;display:flex;align-items:center;gap:7px;padding:0 8px;border:1px solid #b9cad8;border-radius:3px;background:#fff;color:#8295a6;font-size:11px}
+.explorer-main{display:flex;flex:1;min-height:0}
+.explorer-sidebar{width:178px;flex:none;overflow:auto;padding:12px 8px;background:linear-gradient(90deg,#eaf3f9,#f7fafc);border-right:1px solid #d5e0e9;color:#315b7d;font-size:11px}
+.explorer-sidebar b{display:flex;align-items:center;gap:6px;margin:5px 0 6px;padding:3px 4px;color:#24527a;font-size:11px}
+.explorer-sidebar button{display:block;width:100%;height:23px;padding:0 0 0 24px;border:1px solid transparent;border-radius:3px;background:transparent;text-align:left;color:#365b78;font-size:11px}
+.explorer-sidebar button:hover{border-color:#bdd8ed;background:#e1f0fb}
+.explorer-files{display:flex;align-content:flex-start;align-items:flex-start;flex:1;flex-wrap:wrap;gap:10px;padding:16px;overflow:auto;background:#fff}
+.explorer-file{width:112px;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;padding:8px 4px;border:1px solid transparent;border-radius:3px;background:transparent;color:#294a65;font-size:11px}
+.explorer-file:hover{border-color:#b9d9f0;background:#edf7ff}
+.file-art{height:42px;display:grid;place-items:center;color:#7192ad}
+.file-art .asset-icon{width:37px;height:37px}
+.file-name{font-weight:600;text-align:center}
+.file-detail,.file-date{display:none;color:#71869a;font-size:10px}
+.details-view{display:block;padding:0}
+.details-view .explorer-file{width:100%;height:30px;min-height:30px;flex-direction:row;justify-content:flex-start;gap:12px;padding:2px 8px;border-bottom:1px solid #edf1f4;border-radius:0;text-align:left}
+.details-view .file-art{width:20px;height:22px}
+.details-view .file-art .asset-icon{width:19px;height:19px}
+.details-view .file-name{width:38%;text-align:left;font-weight:400}
+.details-view .file-detail,.details-view .file-date{display:block;width:24%;text-align:left}
+.recycle-empty{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#72879a;font-size:12px}
+.recycle-empty .asset-icon{width:48px;height:48px}
+.explorer-status{height:23px;flex:none;padding:4px 10px;border-top:1px solid #d6e0e8;background:#f4f8fb;color:#657c90;font-size:10px}
+.simple-app-content{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#fff;color:#47718f;text-align:center}
+.simple-app-content h3{margin:0;color:#315a79;font-size:16px;font-weight:400}
+.simple-app-content p{margin:0;color:#71869a;font-size:12px}
+.notepad-area{flex:1;width:100%;resize:none;border:0;outline:0;padding:8px;font:13px Consolas,monospace;color:#172638;background:#fff}
+.task-app.running:after{content:"";position:absolute;bottom:1px;width:5px;height:2px;border-radius:2px;background:#c9eaff;box-shadow:0 0 4px #bdeaff}
+.task-app{position:relative}
+@media(max-width:600px){.explorer-sidebar{width:118px}.explorer-search{display:none}.explorer-command{gap:0;padding:0 3px}.explorer-command button{padding:0 4px}.window{min-width:min(420px,96vw)}}
