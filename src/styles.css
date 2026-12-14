@@ -220,3 +220,5 @@
 /* Cloudflare Pages deployment trigger: production build validation */
 
 /* Pages deployment retry after path-filter correction */
+
+/* Pages deployment: retry after recursive watch-path update */
