@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap');
 :root{font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:#172638;font-synthesis:none;text-rendering:optimizeLegibility}
 *{box-sizing:border-box}html,body,#root{width:100%;height:100%;margin:0;overflow:hidden}button{font:inherit;cursor:pointer}
-.desktop{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 29% 56%,rgba(0,231,255,.92) 0,rgba(0,150,240,.68) 23%,transparent 49%),radial-gradient(ellipse at 76% 20%,#0754a7 0,#073b83 45%,#021b4b 100%);user-select:none}
+.desktop{position:relative;width:100%;height:100%;overflow:hidden;background:#063c85 url("/assets/win7-inspired-wallpaper.svg") center center / cover no-repeat;user-select:none}
 .desktop:before{content:"";position:absolute;inset:0;background:linear-gradient(130deg,transparent 35%,rgba(255,255,255,.18) 35.1%,transparent 35.35%),linear-gradient(155deg,transparent 67%,rgba(145,244,255,.55) 67.15%,transparent 67.5%),linear-gradient(168deg,transparent 77%,rgba(255,255,255,.4) 77.2%,transparent 77.5%);pointer-events:none}
 .desktop:after{content:"";position:absolute;left:-12%;bottom:4%;width:73%;height:42%;border-top:2px solid rgba(187,255,255,.48);border-radius:50%;transform:rotate(-17deg);filter:drop-shadow(0 0 8px #fff);pointer-events:none}
 .wallpaper-glow{position:absolute;width:60vw;height:60vw;max-width:780px;max-height:780px;left:-15vw;top:15vh;border-radius:50%;background:radial-gradient(circle,rgba(127,255,255,.42),transparent 68%);filter:blur(20px)}
