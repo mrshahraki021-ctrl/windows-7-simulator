@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { listFiles, listDeleted, getFile, getEntry, saveFile, createFolder, deleteEntry, restoreEntry, emptyRecycleBin, renameEntry, copyEntry, moveEntry, type VirtualEntry } from './filesystem';
 import { useEffect, useState } from 'react';
-import { Computer, Folder, Globe, Trash2, User, Search, ChevronUp, Volume2, Wifi, BatteryFull, Settings, FileText, Image, Calculator, HelpCircle, Monitor, X, Minus, Square, ChevronRight, ChevronLeft, ArrowUp, HardDrive, Star, Music, Video, Download, Home, LayoutGrid, RefreshCw, Shield, Paintbrush, File, Disc, Menu } from 'lucide-react';
+import { Activity, Computer, Folder, Globe, Trash2, User, Search, ChevronUp, Volume2, Wifi, BatteryFull, Settings, FileText, Image, Calculator, HelpCircle, Monitor, X, Minus, Square, ChevronRight, ChevronLeft, ArrowUp, HardDrive, Star, Music, Video, Download, Home, LayoutGrid, RefreshCw, Shield, Paintbrush, File, Disc, Menu } from 'lucide-react';
 
 type AppName = 'Computer' | 'Recycle Bin' | 'Internet Explorer' | 'Documents' | 'Notepad' | 'Paint' | 'Calculator' | 'Control Panel' | 'Task Manager';
 type Frame = { left:number; top:number; width:number; height:number };
