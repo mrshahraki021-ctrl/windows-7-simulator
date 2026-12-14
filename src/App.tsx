@@ -1,99 +1,144 @@
 import { useEffect, useState } from 'react';
-import { Computer, Folder, Globe, Trash2, User, Search, ChevronUp, Volume2, Wifi, BatteryFull, Power, Settings, FileText, Image, Calculator, HelpCircle, Monitor, X, Minus, Square, ChevronRight } from 'lucide-react';
+import { Computer, Folder, Globe, Trash2, User, Search, ChevronUp, Volume2, Wifi, BatteryFull, Settings, FileText, Image, Calculator, HelpCircle, Monitor, X, Minus, Square, ChevronRight, ChevronLeft, ArrowUp, HardDrive, Star, Music, Video, Download, Home, LayoutGrid, RefreshCw, Shield, Paintbrush, File, Disc, Menu } from 'lucide-react';
 
 type AppName = 'Computer' | 'Recycle Bin' | 'Internet Explorer' | 'Documents' | 'Notepad' | 'Paint' | 'Calculator' | 'Control Panel';
-type DesktopItem = { name: AppName; icon: typeof Computer; tint: string };
+type Frame = { left:number; top:number; width:number; height:number };
+type Interaction = { kind:'drag'|'resize'; app:AppName; pointerX:number; pointerY:number; frame:Frame } | null;
+type DesktopItem = { name: AppName; tint: string };
 const desktopItems: DesktopItem[] = [
-  { name: 'Computer', icon: Computer, tint: '#d9e8f4' },
-  { name: 'Recycle Bin', icon: Trash2, tint: '#d8edf8' },
-  { name: 'Internet Explorer', icon: Globe, tint: '#4aa7df' },
+  { name: 'Computer', tint: '#d9e8f4' },
+  { name: 'Recycle Bin', tint: '#d8edf8' },
+  { name: 'Internet Explorer', tint: '#4aa7df' },
 ];
 const pinned = [
-  { name: 'Internet Explorer', icon: Globe, color: 'ie' },
-  { name: 'Windows Explorer', icon: Folder, color: 'folder' },
-  { name: 'Windows Media Player', icon: Monitor, color: 'media' },
+  { name: 'Internet Explorer', color: 'ie' },
+  { name: 'Windows Explorer', color: 'folder' },
+  { name: 'Windows Media Player', color: 'media' },
 ];
+const initialFrame = (): Frame => ({ left:Math.max(18,(window.innerWidth-720)/2), top:Math.max(24,(window.innerHeight-440)/2-20), width:720, height:440 });
+const iconFor = (name:string) => name==='Computer'?'computer':name==='Recycle Bin'?'recycle':name==='Internet Explorer'?'ie':name==='Notepad'?'notepad':name==='Paint'?'paint':name==='Calculator'?'calculator':name==='Control Panel'?'control':'folder';
 
 function WinLogo({ small = false }: { small?: boolean }) {
-  return <span className={small ? 'win-logo small' : 'win-logo'} aria-label="Windows logo">
-    <i className="pane red" /><i className="pane green" /><i className="pane blue" /><i className="pane yellow" />
-  </span>;
+  return <span className={small ? 'win-logo small' : 'win-logo'} aria-label="Windows logo"><i className="pane red" /><i className="pane green" /><i className="pane blue" /><i className="pane yellow" /></span>;
 }
 function AppIcon({ kind }: { kind: string }) {
-  const src: Record<string, string> = { ie: '/assets/icons/internet-explorer.svg', folder: '/assets/icons/folder.svg', media: '/assets/icons/media-player.svg', computer: '/assets/icons/computer.svg', recycle: '/assets/icons/recycle-bin.svg', notepad: '/assets/icons/notepad.svg', paint: '/assets/icons/paint.svg', calculator: '/assets/icons/calculator.svg', control: '/assets/icons/control-panel.svg' };
+  const src: Record<string, string> = { ie:'/assets/icons/internet-explorer.svg', folder:'/assets/icons/folder.svg', media:'/assets/icons/media-player.svg', computer:'/assets/icons/computer.svg', recycle:'/assets/icons/recycle-bin.svg', notepad:'/assets/icons/notepad.svg', paint:'/assets/icons/paint.svg', calculator:'/assets/icons/calculator.svg', control:'/assets/icons/control-panel.svg' };
   return <img className={'asset-icon '+kind} src={src[kind] || src.computer} alt="" draggable="false" />;
 }
 
+function ExplorerContents({ name, openApp }: { name:AppName; openApp:(name:AppName)=>void }) {
+  const [location,setLocation]=useState(name==='Documents'?'Libraries > Documents':name);
+  const [view,setView]=useState<'icons'|'details'>('icons');
+  const rows = name==='Recycle Bin' ? [] : name==='Documents' ? [
+    {label:'My Documents',kind:'folder',detail:'File folder',date:'12/14/2026'},
+    {label:'Sample Pictures',kind:'folder',detail:'File folder',date:'12/14/2026'},
+    {label:'Readme.txt',kind:'file',detail:'Text Document',date:'12/14/2026'},
+  ] : [
+    {label:'Local Disk (C:)',kind:'drive',detail:'Local Disk',date:'12/14/2026'},
+    {label:'DVD RW Drive (D:)',kind:'disc',detail:'DVD Drive',date:'12/14/2026'},
+    {label:'Documents',kind:'folder',detail:'File folder',date:'12/14/2026'},
+    {label:'Pictures',kind:'folder',detail:'File folder',date:'12/14/2026'},
+  ];
+  return <div className="explorer-shell">
+    <div className="explorer-command"><button><Menu size={14}/> Organize</button><button onClick={()=>setView(view==='icons'?'details':'icons')}><LayoutGrid size={14}/> Views <ChevronRight size={12}/></button><button><Shield size={14}/> System properties</button><button><UnplugIcon/> Uninstall or change a program</button></div>
+    <div className="explorer-navigation"><button aria-label="Back" onClick={()=>setLocation('Computer')}><ChevronLeft size={17}/></button><button aria-label="Forward" disabled><ChevronRight size={17}/></button><button aria-label="Up" onClick={()=>setLocation('Computer')}><ArrowUp size={16}/></button><div className="explorer-address"><Home size={14}/><span>{location}</span><ChevronRight size={12}/><span>{name}</span><button aria-label="Refresh"><RefreshCw size={13}/></button></div><div className="explorer-search"><Search size={13}/><span>Search {name}</span></div>
+    </div>
+    <div className="explorer-main">
+      <aside className="explorer-sidebar">
+        <b><Star size={13}/> Favorites</b><button onClick={()=>setLocation('Desktop')}>Desktop</button><button onClick={()=>setLocation('Downloads')}>Downloads</button><button onClick={()=>setLocation('Recent Places')}>Recent Places</button>
+        <b><Folder size={13}/> Libraries</b><button onClick={()=>{setLocation('Documents');openApp('Documents')}}>Documents</button><button onClick={()=>setLocation('Music')}>Music</button><button onClick={()=>setLocation('Pictures')}>Pictures</button><button onClick={()=>setLocation('Videos')}>Videos</button>
+        <b><Computer size={13}/> Computer</b><button onClick={()=>setLocation('Local Disk (C:)')}>Local Disk (C:)</button><button onClick={()=>setLocation('DVD RW Drive (D:)')}>DVD RW Drive (D:)</button>
+        <b><Globe size={13}/> Network</b>
+      </aside>
+      <section className={'explorer-files '+(view==='details'?'details-view':'')}>
+        {name==='Recycle Bin' ? <div className="recycle-empty"><AppIcon kind="recycle"/><span>This folder is empty.</span></div> : rows.map(row=><button className="explorer-file" key={row.label} onDoubleClick={()=>row.kind==='folder'&&setLocation(row.label)}><span className="file-art">{row.kind==='folder'?<AppIcon kind="folder"/>:row.kind==='drive'?<HardDrive size={32}/>:row.kind==='disc'?<Disc size={32}/>:<File size={32}/>}</span><span className="file-name">{row.label}</span><span className="file-detail">{row.detail}</span><span className="file-date">{row.date}</span></button>)}
+      </section>
+    </div>
+    <footer className="explorer-status">{rows.length} items</footer>
+  </div>;
+}
+function UnplugIcon(){return <HardDrive size={14}/>}
+
 export default function App() {
-  const [time, setTime] = useState(new Date());
-  const [startOpen, setStartOpen] = useState(false);
-  const [selected, setSelected] = useState<string | null>(null);
-  const [context, setContext] = useState<{x:number;y:number}|null>(null);
-  const [openApps, setOpenApps] = useState<AppName[]>([]);
-  const [active, setActive] = useState<AppName | null>(null);
-  const [query, setQuery] = useState('');
-  const [showHidden, setShowHidden] = useState(false);
+  const [time,setTime]=useState(new Date());
+  const [startOpen,setStartOpen]=useState(false);
+  const [selected,setSelected]=useState<string|null>(null);
+  const [context,setContext]=useState<{x:number;y:number}|null>(null);
+  const [openApps,setOpenApps]=useState<AppName[]>([]);
+  const [minimized,setMinimized]=useState<AppName[]>([]);
+  const [active,setActive]=useState<AppName|null>(null);
+  const [frames,setFrames]=useState<Partial<Record<AppName,Frame>>>({});
+  const [maximized,setMaximized]=useState<AppName[]>([]);
+  const [interaction,setInteraction]=useState<Interaction>(null);
+  const [zOrder,setZOrder]=useState<Record<string,number>>({});
+  const [zCounter,setZCounter]=useState(20);
+  const [query,setQuery]=useState('');
+  const [showHidden,setShowHidden]=useState(false);
 
-  useEffect(() => { const id = window.setInterval(() => setTime(new Date()), 1000); return () => clearInterval(id); }, []);
-  useEffect(() => {
-    const close = () => setContext(null);
-    window.addEventListener('click', close);
-    return () => window.removeEventListener('click', close);
-  }, []);
+  useEffect(()=>{const id=window.setInterval(()=>setTime(new Date()),1000);return()=>clearInterval(id)},[]);
+  useEffect(()=>{const close=()=>setContext(null);window.addEventListener('click',close);return()=>window.removeEventListener('click',close)},[]);
+  useEffect(()=>{const onKey=(e:KeyboardEvent)=>{if(e.key==='Escape'){setStartOpen(false);setContext(null);setInteraction(null)}};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey)},[]);
 
-  const openApp = (name: AppName) => {
-    setOpenApps(old => old.includes(name) ? old : [...old, name]);
-    setActive(name); setStartOpen(false); setContext(null);
-  };
-  const filtered = (['Computer','Documents','Internet Explorer','Notepad','Paint','Calculator','Control Panel'] as AppName[])
-    .filter(x => x.toLowerCase().includes(query.toLowerCase()));
+  const getFrame=(name:AppName):Frame=>frames[name]||initialFrame();
+  const focusApp=(name:AppName)=>{setActive(name);setZCounter(v=>v+1);setZOrder(old=>({...old,[name]:zCounter+1}));};
+  const openApp=(name:AppName)=>{setOpenApps(old=>old.includes(name)?old:[...old,name]);setMinimized(old=>old.filter(x=>x!==name));focusApp(name);setStartOpen(false);setContext(null)};
+  const closeApp=(name:AppName)=>{setOpenApps(old=>old.filter(x=>x!==name));setMinimized(old=>old.filter(x=>x!==name));setMaximized(old=>old.filter(x=>x!==name));setActive(old=>old===name?null:old)};
+  const toggleTaskApp=(name:AppName)=>{if(!openApps.includes(name)){openApp(name);return}if(active===name&&!minimized.includes(name)){setMinimized(old=>[...old,name]);setActive(null)}else{setMinimized(old=>old.filter(x=>x!==name));focusApp(name)}};
+  const beginInteraction=(e:React.PointerEvent<HTMLElement>,name:AppName,kind:'drag'|'resize')=>{if(maximized.includes(name))return;e.preventDefault();e.stopPropagation();focusApp(name);const f=getFrame(name);setInteraction({kind,app:name,pointerX:e.clientX,pointerY:e.clientY,frame:f});e.currentTarget.setPointerCapture(e.pointerId)};
+  const moveInteraction=(e:React.PointerEvent<HTMLElement>)=>{if(!interaction)return;const dx=e.clientX-interaction.pointerX,dy=e.clientY-interaction.pointerY;setFrames(old=>({...old,[interaction.app]:interaction.kind==='drag'?{...interaction.frame,left:Math.max(0,Math.min(window.innerWidth-180,interaction.frame.left+dx)),top:Math.max(0,Math.min(window.innerHeight-100,interaction.frame.top+dy))}:{...interaction.frame,width:Math.max(420,Math.min(window.innerWidth-interaction.frame.left,interaction.frame.width+dx)),height:Math.max(260,Math.min(window.innerHeight-interaction.frame.top-48,interaction.frame.height+dy))}}))};
+  const filtered=(['Computer','Documents','Internet Explorer','Notepad','Paint','Calculator','Control Panel'] as AppName[]).filter(x=>x.toLowerCase().includes(query.toLowerCase()));
 
-  return <main className="desktop" onContextMenu={e => { e.preventDefault(); setContext({x:Math.min(e.clientX, window.innerWidth-210),y:Math.min(e.clientY,window.innerHeight-230)}); setStartOpen(false); }}>
-    <div className="wallpaper-glow" />
-    <div className="desktop-icons" onClick={() => setSelected(null)}>
-      {desktopItems.map(({name,icon:Icon,tint}) => <button key={name} className={'desktop-icon '+(selected===name?'selected':'')} onClick={e=>{e.stopPropagation();setSelected(name);}} onDoubleClick={()=>openApp(name)}>
-        <span className="desktop-icon-art">{name==='Recycle Bin'?<AppIcon kind="recycle"/>:name==='Computer'?<AppIcon kind="computer"/>:<AppIcon kind="ie"/>}</span>
-        <span>{name}</span>
+  return <main className="desktop" onContextMenu={e=>{e.preventDefault();setContext({x:Math.min(e.clientX,window.innerWidth-210),y:Math.min(e.clientY,window.innerHeight-230)});setStartOpen(false)}} onPointerMove={moveInteraction} onPointerUp={()=>setInteraction(null)} onPointerCancel={()=>setInteraction(null)}>
+    <div className="wallpaper-glow"/>
+    <div className="desktop-icons" onClick={()=>setSelected(null)}>
+      {desktopItems.map(({name})=><button key={name} className={'desktop-icon '+(selected===name?'selected':'')} onClick={e=>{e.stopPropagation();setSelected(name)}} onDoubleClick={()=>openApp(name)}>
+        <span className="desktop-icon-art"><AppIcon kind={iconFor(name)}/></span><span>{name}</span>
       </button>)}
     </div>
 
-    {openApps.map(name => <section key={name} className={'window '+(active===name?'focused':'')} style={{zIndex:active===name?20:10}} onMouseDown={()=>setActive(name)}>
-      <header className="window-title"><span className="window-app-icon"><AppIcon kind={name==='Computer'?'computer':name==='Internet Explorer'?'ie':'folder'}/></span><span>{name}</span><div className="window-controls"><button aria-label="Minimize" onClick={()=>setOpenApps(old=>old.filter(x=>x!==name))}><Minus size={13}/></button><button aria-label="Maximize"><Square size={11}/></button><button className="close" aria-label="Close" onClick={()=>{setOpenApps(old=>old.filter(x=>x!==name));setActive(null);}}><X size={14}/></button></div></header>
-      <nav className="window-toolbar"><span>Organize</span><span>Views</span><span>Open</span></nav>
-      <div className="window-body"><aside><b>Favorites</b><p>Desktop</p><p>Downloads</p><p>Recent Places</p><b>Libraries</b><p>Documents</p><p>Music</p><p>Pictures</p><p>Videos</p><b>Computer</b><p>Local Disk (C:)</p></aside><article><div className="address-bar">Computer <ChevronRight size={13}/> {name}</div><div className="empty-content">{name==='Recycle Bin'?'This folder is empty.':name==='Internet Explorer'?'Connect to the Internet to get started.':name==='Notepad'?'':name}</div></article></div>
-      <footer className="window-status">Items: 0</footer>
-    </section>)}
+    {openApps.filter(name=>!minimized.includes(name)).map(name=>{
+      const frame=getFrame(name),isMax=maximized.includes(name);
+      return <section key={name} className={'window '+(active===name?'focused':'')} style={{zIndex:zOrder[name]||10,left:isMax?0:frame.left,top:isMax?0:frame.top,width:isMax?'100%':frame.width,height:isMax?'calc(100% - 48px)':frame.height,transform:'none',borderRadius:isMax?'0':'7px 7px 3px 3px'}} onMouseDown={()=>focusApp(name)}>
+        <header className="window-title" onPointerDown={e=>beginInteraction(e,name,'drag')} onDoubleClick={()=>setMaximized(old=>old.includes(name)?old.filter(x=>x!==name):[...old,name])}>
+          <span className="window-app-icon"><AppIcon kind={iconFor(name)}/></span><span className="window-caption">{name==='Computer'?'Windows Explorer':name}</span>
+          <div className="window-controls" onPointerDown={e=>e.stopPropagation()}>
+            <button aria-label="Minimize" onClick={()=>{setMinimized(old=>[...old,name]);setActive(null)}}><Minus size={13}/></button>
+            <button aria-label={isMax?'Restore':'Maximize'} onClick={()=>setMaximized(old=>old.includes(name)?old.filter(x=>x!==name):[...old,name])}>{isMax?<span className="restore-glyph">❐</span>:<Square size={11}/>}</button>
+            <button className="close" aria-label="Close" onClick={()=>closeApp(name)}><X size={14}/></button>
+          </div>
+        </header>
+        {name==='Computer'||name==='Documents'||name==='Recycle Bin'?<ExplorerContents name={name} openApp={openApp}/>:<div className="window-toolbar"><button>File</button><button>Edit</button><button>View</button><button>Help</button></div>}
+        {name==='Internet Explorer'&&<div className="simple-app-content"><Globe size={42}/><h3>Internet Explorer</h3><p>Connect to the Internet to get started.</p></div>}
+        {name==='Notepad'&&<textarea className="notepad-area" aria-label="Notepad document" spellCheck={false}/>}
+        {name==='Paint'&&<div className="simple-app-content"><Paintbrush size={40}/><h3>Paint</h3><p>Microsoft Paint workspace</p></div>}
+        {name==='Calculator'&&<div className="simple-app-content"><Calculator size={40}/><h3>Calculator</h3><p>Calculator workspace</p></div>}
+        {name==='Control Panel'&&<div className="simple-app-content"><Settings size={40}/><h3>Adjust your computer's settings</h3><p>System and Security · Network and Internet · Hardware and Sound · Programs</p></div>}
+        <footer className="window-status">{name==='Computer'||name==='Documents'||name==='Recycle Bin'?'Items shown in this location':'Ready'}</footer>
+        {!isMax&&<div className="window-resize" onPointerDown={e=>beginInteraction(e,name,'resize')} aria-label="Resize window"/>}
+      </section>;
+    })}
 
-    {startOpen && <div className="start-menu">
-      <div className="start-left">
-        <div className="start-user"><span className="user-tile"><User size={30}/></span><b>Administrator</b></div>
+    {startOpen&&<div className="start-menu">
+      <div className="start-left"><div className="start-user"><span className="user-tile"><User size={30}/></span><b>Administrator</b></div>
         <div className="start-programs">
-          {([
-            { label: 'Internet Explorer', Icon: Globe }, { label: 'Windows Explorer', Icon: Folder },
-            { label: 'Notepad', Icon: FileText }, { label: 'Paint', Icon: Image },
-            { label: 'Calculator', Icon: Calculator }, { label: 'Getting Started', Icon: HelpCircle },
-          ] as { label: string; Icon: typeof Globe }[]).map(({label, Icon}) => <button key={label} onClick={()=>openApp((label==='Windows Explorer'?'Computer':label) as AppName)}><span className="program-icon"><AppIcon kind={label==='Internet Explorer'?'ie':label==='Windows Explorer'?'folder':label==='Notepad'?'notepad':label==='Paint'?'paint':label==='Calculator'?'calculator':'control'}/></span><span>{label}</span></button>)}
+          {[{label:'Internet Explorer'},{label:'Windows Explorer'},{label:'Notepad'},{label:'Paint'},{label:'Calculator'},{label:'Getting Started'}].map(({label})=><button key={label} onClick={()=>openApp((label==='Windows Explorer'?'Computer':label) as AppName)}><span className="program-icon"><AppIcon kind={iconFor(label==='Windows Explorer'?'Computer':label)}/></span><span>{label}</span></button>)}
           <button className="all-programs">All Programs <ChevronRight size={15}/></button>
         </div>
         <div className="start-search"><Search size={15}/><input placeholder="Search programs and files" value={query} onChange={e=>setQuery(e.target.value)}/></div>
-        {query && <div className="search-results">{filtered.map(name=><button key={name} onClick={()=>openApp(name)}>{name}</button>)}</div>}
+        {query&&<div className="search-results">{filtered.map(name=><button key={name} onClick={()=>openApp(name)}>{name}</button>)}</div>}
       </div>
-      <div className="start-right">
-        <button onClick={()=>openApp('Documents')}>Documents</button><button>Pictures</button><button>Music</button><button onClick={()=>openApp('Computer')}>Computer</button><hr/><button onClick={()=>openApp('Control Panel')}><Settings size={15}/> Control Panel</button><button>Devices and Printers</button><button>Default Programs</button><button>Help and Support</button>
-        <div className="shutdown-row"><button onClick={()=>{setStartOpen(false);setOpenApps([]);}}>Shut down</button><button className="shutdown-arrow"><ChevronRight size={13}/></button></div>
-      </div>
+      <div className="start-right"><button onClick={()=>openApp('Documents')}>Documents</button><button>Pictures</button><button>Music</button><button onClick={()=>openApp('Computer')}>Computer</button><hr/><button onClick={()=>openApp('Control Panel')}><Settings size={15}/> Control Panel</button><button>Devices and Printers</button><button>Default Programs</button><button>Help and Support</button><div className="shutdown-row"><button onClick={()=>{setStartOpen(false);setOpenApps([]);setMinimized([]);setActive(null)}}>Shut down</button><button className="shutdown-arrow"><ChevronRight size={13}/></button></div></div>
     </div>}
 
-    {context && <div className="context-menu" style={{left:context.x,top:context.y}} onClick={e=>e.stopPropagation()}>
-      {['View','Sort by','Refresh','Paste','New','Screen resolution','Gadgets','Personalize'].map((item,i)=><button key={item} onClick={()=>setContext(null)}>{item}{[0,1,4].includes(i)&&<ChevronRight size={13}/>}</button>)}
-    </div>}
+    {context&&<div className="context-menu" style={{left:context.x,top:context.y}} onClick={e=>e.stopPropagation()}>{['View','Sort by','Refresh','Paste','New','Screen resolution','Gadgets','Personalize'].map((item,i)=><button key={item} onClick={()=>setContext(null)}>{item}{[0,1,4].includes(i)&&<ChevronRight size={13}/>}</button>)}</div>}
 
     <footer className="taskbar">
-      <button className={'start-orb '+(startOpen?'pressed':'')} aria-label="Start" onClick={()=>{setStartOpen(!startOpen);setContext(null);}}><WinLogo/></button>
-      <div className="pinned-apps">{pinned.map(item=><button key={item.name} title={item.name} className={'task-app '+(active===item.name?'active':'')} onClick={()=>openApp(item.name==='Windows Explorer'?'Computer':item.name==='Internet Explorer'?'Internet Explorer':'Computer')}><AppIcon kind={item.color}/></button>)}</div>
+      <button className={'start-orb '+(startOpen?'pressed':'')} aria-label="Start" onClick={()=>{setStartOpen(!startOpen);setContext(null)}}><WinLogo/></button>
+      <div className="pinned-apps">{pinned.map(item=>{const appName=(item.name==='Windows Explorer'?'Computer':item.name) as AppName;return <button key={item.name} title={item.name} className={'task-app '+(active===appName&&!minimized.includes(appName)?'active':'')+(openApps.includes(appName)?' running':'')} onClick={()=>toggleTaskApp(appName)}><AppIcon kind={item.color}/></button>})}
+      {openApps.filter(name=>!pinned.some(p=>(p.name==='Windows Explorer'?'Computer':p.name)===name)).map(name=><button key={name} title={name} className={'task-app task-extra '+(active===name&&!minimized.includes(name)?'active':'')} onClick={()=>toggleTaskApp(name)}><AppIcon kind={iconFor(name)}/></button>)}</div>
       <div className="taskbar-spacer"/>
-      <div className="system-tray"><button className="tray-caret" onClick={()=>setShowHidden(!showHidden)}><ChevronUp size={13}/></button>{showHidden&&<div className="hidden-tray">Safely Remove Hardware<br/>Action Center</div>}<span className="tray-icon"><Wifi size={15}/></span><span className="tray-icon"><Volume2 size={15}/></span><span className="tray-icon"><BatteryFull size={15}/></span><button className="clock" onClick={()=>{}}><b>{time.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}</b><span>{time.toLocaleDateString('en-US')}</span></button></div>
-      <button className="show-desktop" title="Show desktop" onClick={()=>{setOpenApps([]);setActive(null);}}/>
+      <div className="system-tray"><button className="tray-caret" onClick={()=>setShowHidden(!showHidden)}><ChevronUp size={13}/></button>{showHidden&&<div className="hidden-tray">Safely Remove Hardware<br/>Action Center</div>}<span className="tray-icon"><Wifi size={15}/></span><span className="tray-icon"><Volume2 size={15}/></span><span className="tray-icon"><BatteryFull size={15}/></span><button className="clock"><b>{time.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}</b><span>{time.toLocaleDateString('en-US')}</span></button></div>
+      <button className="show-desktop" title="Show desktop" onClick={()=>{setMinimized(openApps);setActive(null)}}/>
     </footer>
   </main>;
 }
