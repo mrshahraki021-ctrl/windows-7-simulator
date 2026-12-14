@@ -70,9 +70,11 @@ export default function App() {
       <div className="start-left">
         <div className="start-user"><span className="user-tile"><User size={30}/></span><b>Administrator</b></div>
         <div className="start-programs">
-          {[
-            ['Internet Explorer',Globe],['Windows Explorer',Folder],['Notepad',FileText],['Paint',Image],['Calculator',Calculator],['Getting Started',HelpCircle],
-          ].map(([label,Icon]) => <button key={label as string} onClick={()=>openApp((label==='Windows Explorer'?'Computer':label) as AppName)}><span className="program-icon"><Icon size={23}/></span><span>{label as string}</span></button>)}
+          {([
+            { label: 'Internet Explorer', Icon: Globe }, { label: 'Windows Explorer', Icon: Folder },
+            { label: 'Notepad', Icon: FileText }, { label: 'Paint', Icon: Image },
+            { label: 'Calculator', Icon: Calculator }, { label: 'Getting Started', Icon: HelpCircle },
+          ] as { label: string; Icon: typeof Globe }[]).map(({label, Icon}) => <button key={label} onClick={()=>openApp((label==='Windows Explorer'?'Computer':label) as AppName)}><span className="program-icon"><Icon size={23}/></span><span>{label}</span></button>)}
           <button className="all-programs">All Programs <ChevronRight size={15}/></button>
         </div>
         <div className="start-search"><Search size={15}/><input placeholder="Search programs and files" value={query} onChange={e=>setQuery(e.target.value)}/></div>
