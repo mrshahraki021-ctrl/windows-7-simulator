@@ -218,3 +218,5 @@
 @media(max-width:560px){.wmp-sidebar{width:108px;padding:9px 5px}.wmp-sidebar>button{padding:0 5px;font-size:10px}.wmp-tabs button{padding:0 8px;font-size:10px}.wmp-now-playing{height:38%;min-height:115px}.wmp-disc{width:64px;height:64px}.wmp-disc svg{width:58px;height:58px}}
 
 /* Cloudflare Pages deployment trigger: production build validation */
+
+/* Pages deployment retry after path-filter correction */
