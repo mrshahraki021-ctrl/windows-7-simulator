@@ -166,3 +166,53 @@
 
 /* Windows Task Manager */
 .task-manager{height:100%;min-height:300px;background:#f4f7fa;color:#243f55;padding:12px 14px;box-sizing:border-box;font:12px "Segoe UI",Arial;display:flex;flex-direction:column;gap:10px}.tm-tabs{display:flex;gap:3px;border-bottom:1px solid #c6d5e1}.tm-tabs button{border:1px solid transparent;border-bottom:0;background:transparent;padding:7px 12px;color:#36556d}.tm-tabs button.active{background:#fff;border-color:#c6d5e1;border-radius:4px 4px 0 0}.task-manager p{margin:2px 0;color:#526b80}.tm-table{border:1px solid #c6d5e1;background:#fff;flex:1;overflow:auto;min-height:100px}.tm-head,.tm-table>button,.tm-process{display:grid;grid-template-columns:1fr 120px;align-items:center;min-height:31px;padding:0 10px;box-sizing:border-box}.tm-head{background:linear-gradient(#f8fbfd,#e8f0f6);border-bottom:1px solid #d5e0e8;color:#49657b}.tm-table>button{width:100%;border:0;border-bottom:1px solid #edf1f4;background:#fff;text-align:left;color:#29475e}.tm-table>button.selected{background:#d9edfb;outline:1px solid #91c2e4}.tm-table>button span:first-child{display:flex;align-items:center;gap:8px}.tm-actions{display:flex;justify-content:flex-end;gap:8px}.tm-actions button{min-width:92px;padding:6px 12px;border:1px solid #aebfcd;border-radius:3px;background:linear-gradient(#fff,#e6edf3);color:#29465e}.tm-actions button:disabled{opacity:.45}.task-manager>footer{border-top:1px solid #d6e0e8;padding-top:7px;color:#6b8193}.process-table .tm-head,.process-table .tm-process{grid-template-columns:1fr 120px 70px}.tm-process{border-bottom:1px solid #edf1f4}.tm-performance{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#527087;text-align:center}.tm-performance b{font-size:17px;color:#29465e}.tm-performance p{margin:0}.tm-performance small{color:#7b8e9e}.context-menu button span{margin-left:auto;color:#8193a2;font-size:10px}.context-separator{height:1px;background:#d7e0e7;margin:4px 6px}
+
+
+/* Windows Media Player library and playback surface */
+.wmp-shell{flex:1;min-height:0;display:flex;flex-direction:column;background:#e8eff5;color:#233f56;font:12px "Segoe UI",Arial;overflow:hidden}
+.wmp-ribbon{flex:none;background:linear-gradient(#fbfdff,#dce8f1);border-bottom:1px solid #b9cad8;box-shadow:0 1px 2px #fff inset}
+.wmp-brand{height:34px;display:flex;align-items:center;gap:8px;padding:0 12px;color:#254d6c}
+.wmp-brand .asset-icon{width:21px;height:21px}.wmp-brand b{font-size:12px;font-weight:600}
+.wmp-tabs{height:31px;display:flex;align-items:stretch;gap:2px;padding:0 8px}
+.wmp-tabs button{padding:0 13px;border:1px solid transparent;border-bottom:0;border-radius:4px 4px 0 0;background:transparent;color:#365b77;font-size:11px}
+.wmp-tabs button:hover,.wmp-tabs button.active{border-color:#b9cad8;background:linear-gradient(#fff,#eaf2f8);color:#163d5d}
+.wmp-content{flex:1;min-height:0;display:flex;overflow:hidden}
+.wmp-sidebar{width:145px;flex:none;display:flex;flex-direction:column;gap:3px;padding:13px 8px;background:linear-gradient(90deg,#e1ebf3,#edf3f8);border-right:1px solid #c6d5e0}
+.wmp-sidebar>b{padding:0 8px 8px;color:#315b7a;font-size:12px}
+.wmp-sidebar>button{height:29px;display:flex;align-items:center;gap:8px;padding:0 8px;border:1px solid transparent;border-radius:3px;background:transparent;text-align:left;color:#3b5c76;font-size:11px}
+.wmp-sidebar>button:hover,.wmp-sidebar>button.selected{border-color:#b7d1e4;background:linear-gradient(#fff,#dcecf7);color:#1d4e73}
+.wmp-sidebar>button svg{color:#4b88b4}
+.wmp-side-divider{height:1px;margin:7px 4px;background:#cbd9e4}
+.wmp-sidebar>small{margin-top:auto;padding:8px 5px;color:#8294a3;font-size:9px;line-height:1.45}
+.wmp-center{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;background:#f8fafc}
+.wmp-now-playing{height:43%;min-height:130px;flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#fff 0,#eaf2f8 55%,#dce7f0 100%);border-bottom:1px solid #cbd9e4}
+.wmp-now-playing>video{width:100%;height:100%;object-fit:contain;background:#101820}
+.wmp-audio-view{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 16px}
+.wmp-disc{width:82px;height:82px;display:grid;place-items:center;border:1px solid #a7c4d9;border-radius:50%;background:radial-gradient(circle,#fff 0 15%,#b5d4e8 16% 19%,#e9f4fb 20% 45%,#77a8cb 46% 49%,#d9eaf5 50%);color:#3f7fae;box-shadow:0 3px 9px #527b9940}
+.wmp-audio-view>b{max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#315b7a;font-size:12px}
+.wmp-audio-view>span{color:#8093a3;font-size:10px}
+.wmp-audio-view audio{width:min(420px,95%);height:34px}
+.wmp-empty{display:flex;flex-direction:column;align-items:center;gap:9px;color:#82a0b6;text-align:center}
+.wmp-empty>b{color:#416c8c;font-size:15px;font-weight:500}
+.wmp-empty>span{max-width:300px;color:#8094a5;font-size:11px}
+.wmp-empty>button{margin-top:3px;padding:6px 15px;border:1px solid #91b6d2;border-radius:3px;background:linear-gradient(#fff,#dcecf7);color:#315d7c}
+.wmp-trackbar{min-height:43px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 12px;border-bottom:1px solid #d5e0e8;background:linear-gradient(#fff,#f0f5f9)}
+.wmp-trackbar>div:first-child{min-width:0;display:flex;flex-direction:column;gap:3px}
+.wmp-trackbar b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#365b77;font-size:11px}
+.wmp-trackbar small{color:#8596a5;font-size:9px}
+.wmp-transport{display:flex;gap:4px}
+.wmp-transport button{width:28px;height:25px;display:grid;place-items:center;border:1px solid #bdcdd9;border-radius:3px;background:linear-gradient(#fff,#e4edf4);color:#3d6c8d}
+.wmp-transport button:disabled{opacity:.4}
+.wmp-library-head{height:30px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:linear-gradient(#f9fbfd,#eaf1f6);border-bottom:1px solid #d2dee7;color:#41617a}
+.wmp-library-head b{font-size:11px}.wmp-library-head span{font-size:10px;color:#8495a4}
+.wmp-library-list{flex:1;min-height:65px;overflow:auto;background:#fff}
+.wmp-library-list>button{width:100%;min-height:39px;display:flex;align-items:center;gap:9px;padding:4px 12px;border:0;border-bottom:1px solid #edf1f4;background:#fff;text-align:left;color:#35546d}
+.wmp-library-list>button:hover{background:#f1f8fc}.wmp-library-list>button.selected{background:#dceef9;box-shadow:inset 3px 0 #5c9bc8}
+.wmp-file-icon{width:24px;height:24px;flex:none;display:grid;place-items:center;border:1px solid #c5d9e7;border-radius:3px;background:linear-gradient(#fff,#e4f0f7);color:#4a89b5}
+.wmp-library-list>button>span:nth-child(2){min-width:0;flex:1;display:flex;flex-direction:column;gap:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+.wmp-library-list>button small{color:#8a9aa8;font-size:9px}
+.wmp-item-play{color:#6594b5;font-size:10px}
+.wmp-no-files{padding:22px 18px;color:#8a9aa8;text-align:center;font-size:11px;line-height:1.5}
+.wmp-file-input{display:none}
+.wmp-status{height:21px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 9px;border-top:1px solid #cbd8e2;background:linear-gradient(#f8fafc,#e8eef3);color:#71889a;font-size:9px}
+@media(max-width:560px){.wmp-sidebar{width:108px;padding:9px 5px}.wmp-sidebar>button{padding:0 5px;font-size:10px}.wmp-tabs button{padding:0 8px;font-size:10px}.wmp-now-playing{height:38%;min-height:115px}.wmp-disc{width:64px;height:64px}.wmp-disc svg{width:58px;height:58px}}
