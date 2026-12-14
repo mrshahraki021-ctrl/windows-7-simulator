@@ -87,3 +87,50 @@
 .task-app.running:after{content:"";position:absolute;bottom:1px;width:5px;height:2px;border-radius:2px;background:#c9eaff;box-shadow:0 0 4px #bdeaff}
 .task-app{position:relative}
 @media(max-width:600px){.explorer-sidebar{width:118px}.explorer-search{display:none}.explorer-command{gap:0;padding:0 3px}.explorer-command button{padding:0 4px}.window{min-width:min(420px,96vw)}}
+
+/* Functional built-in Windows applications */
+.notepad-app,.calculator-app,.paint-app,.control-panel-app,.ie-app{flex:1;min-height:0;display:flex;flex-direction:column;background:#f4f7fa;color:#20384d}
+.notepad-menu,.ie-menu{height:29px;flex:none;display:flex;align-items:center;gap:2px;padding:0 6px;background:linear-gradient(#fff,#e9f0f5);border-bottom:1px solid #cbd8e2}
+.notepad-menu button,.ie-menu button{height:24px;padding:0 9px;border:1px solid transparent;background:transparent;color:#263e53;font-size:11px}
+.notepad-menu button:hover,.ie-menu button:hover{border-color:#b3cde1;background:#e4f2fc}
+.notepad-menu span{margin-left:auto;color:#71869a;font-size:10px}
+.notepad-app .notepad-area{display:block;flex:1;min-height:0;resize:none;padding:9px;border:0;outline:0;background:#fff;color:#172638;font:13px Consolas,"Courier New",monospace;line-height:1.45;user-select:text}
+.app-status{height:23px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 9px;border-top:1px solid #d2dce5;background:#f4f8fb;color:#657b8f;font-size:10px}
+.app-status button{border:1px solid #b9cad8;border-radius:3px;background:linear-gradient(#fff,#e7eef4);padding:2px 12px;color:#315b7d;font-size:10px}
+.calculator-app{padding:8px;gap:7px;background:linear-gradient(#f4f8fc,#e2eaf2)}
+.calc-menu{display:flex;gap:12px}.calc-menu button{border:0;background:none;color:#31516d;font-size:11px}
+.calc-history{height:16px;text-align:right;color:#7a8ea0;font-size:10px}
+.calc-display{height:56px;display:flex;align-items:center;justify-content:flex-end;padding:4px 10px;border:1px solid #b7c9d8;border-radius:3px;background:linear-gradient(#fff,#f2f7fb);color:#18344c;font-size:29px;font-weight:300;overflow:hidden}
+.calc-memory{display:flex;justify-content:space-between;gap:4px}.calc-memory button{flex:1;height:24px;border:1px solid #c2d1df;border-radius:3px;background:linear-gradient(#fff,#e6eef5);color:#4b657b;font-size:10px}
+.calc-keys{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(6,minmax(28px,1fr));gap:5px}
+.calc-keys button{border:1px solid #b6c8d8;border-radius:3px;background:linear-gradient(#fff,#e8f0f7);color:#25445f;font-size:15px}
+.calc-keys button:hover{border-color:#78afd8;background:linear-gradient(#fff,#d5ebfa)}
+.calc-keys button.operator{background:linear-gradient(#f9fcff,#d9e8f4);font-weight:600}
+.calc-keys button:last-child{background:linear-gradient(#d7edfc,#9bc7e6);border-color:#79a9ca;font-weight:600}
+.paint-ribbon{flex:none;padding:7px 10px;background:linear-gradient(#fff,#e6eef5);border-bottom:1px solid #c6d5e1}
+.paint-tools{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.paint-tools button{height:25px;padding:0 10px;border:1px solid #bdcdda;border-radius:3px;background:linear-gradient(#fff,#e9f1f7);color:#31516b;font-size:11px}
+.paint-tools button.chosen{background:#d6edfc;border-color:#76add3}
+.paint-tools label{display:flex;align-items:center;gap:5px;color:#526b80;font-size:11px}
+.paint-colors{display:flex;gap:5px;flex-wrap:wrap}.paint-colors button{width:20px;height:20px;border:1px solid #8797a5;border-radius:2px}
+.paint-canvas-wrap{flex:1;min-height:0;overflow:auto;padding:12px;background:#dce5ec}
+.paint-canvas-wrap canvas{display:block;width:min(100%,800px);height:auto;margin:0 auto;background:#fff;border:1px solid #9aabba;box-shadow:0 1px 3px #53687a55;touch-action:none;cursor:crosshair}
+.control-panel-app{padding:14px 18px;overflow:auto;background:#fff}
+.cp-toolbar{height:30px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #dbe3ea;color:#6b8193;font-size:11px}
+.cp-toolbar button{border:0;background:none;color:#35658b;font-size:11px}
+.cp-toolbar select{margin-left:auto;border:1px solid #c4d2de;background:#fff;color:#3b5d78;font-size:11px}
+.control-panel-app h2{margin:16px 0;color:#315f83;font-size:19px;font-weight:400}
+.cp-categories{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}
+.cp-categories>button{display:flex;align-items:flex-start;gap:10px;padding:9px;border:1px solid transparent;border-radius:3px;background:transparent;text-align:left;color:#315f83}
+.cp-categories>button:hover,.cp-categories>button.selected{border-color:#c1dced;background:#f0f8fd}
+.cp-icon{width:31px;height:31px;flex:none;display:grid;place-items:center;color:#4c91c2}.cp-icon svg{width:25px;height:25px}
+.cp-categories b{display:block;margin:1px 0 4px;font-size:12px}.cp-categories small{display:block;color:#6f8496;font-size:10px;line-height:1.4}
+.cp-categories.cp-icons{grid-template-columns:repeat(3,1fr)}.cp-icons>button{align-items:center}.cp-icons small{display:none}
+.cp-detail{margin-top:10px;padding:10px;border-top:1px solid #e1e8ee;color:#526f86;font-size:11px}
+.cp-detail b{color:#315f83}.cp-detail p{margin:5px 0}
+.ie-address{height:36px;flex:none;display:flex;align-items:center;gap:5px;padding:0 8px;border-bottom:1px solid #cbd8e2;background:linear-gradient(#fff,#e9f0f5)}
+.ie-address button{height:25px;min-width:28px;border:1px solid #c2d2df;border-radius:3px;background:linear-gradient(#fff,#e5eef5);color:#315f83}
+.ie-address span{font-size:11px;color:#526f86}.ie-address input{height:25px;flex:1;min-width:0;border:1px solid #b9c9d7;border-radius:3px;padding:0 7px;background:#fff;color:#25435d;font-size:11px}
+.ie-page{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(#fff,#f1f6fa);color:#5680a0;text-align:center}
+.ie-page h2{margin:0;color:#315f83;font-size:22px;font-weight:400}.ie-page p{margin:0;color:#456a88;font-size:13px}.ie-page small{max-width:380px;color:#8395a5;font-size:10px}
+@media(max-width:600px){.cp-categories{grid-template-columns:1fr}.cp-categories.cp-icons{grid-template-columns:repeat(2,1fr)}.paint-tools{flex-wrap:wrap}.calculator-app{padding:5px;gap:4px}}
