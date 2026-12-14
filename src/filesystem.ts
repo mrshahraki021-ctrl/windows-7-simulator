@@ -20,3 +20,23 @@ export function renameEntry(id:string,name:string){const items=read();const entr
 export function deleteEntry(id:string){const items=read();const entry=items.find(x=>x.id===id&&!x.deleted);if(!entry)return;const prefix=(entry.path==='/'?'':entry.path)+'/'+entry.name;const mark=(item:VirtualEntry)=>item.id===id||(entry.type==='folder'&&(item.path===prefix||item.path.startsWith(prefix+'/')));items.forEach(item=>{if(mark(item)){item.deleted=true;item.modified=Date.now()}});write(items)}
 export function restoreEntry(id:string){const items=read();const entry=items.find(x=>x.id===id&&x.deleted);if(!entry)return;entry.deleted=false;const prefix=(entry.path==='/'?'':entry.path)+'/'+entry.name;items.forEach(item=>{if(item.deleted&&(item.path===prefix||item.path.startsWith(prefix+'/')))item.deleted=false});write(items)}
 export function emptyRecycleBin(){write(read().filter(x=>!x.deleted))}
+
+export function copyEntry(id:string,destinationPath:string){
+ const items=read();const source=items.find(x=>x.id===id&&!x.deleted);if(!source)return false;
+ const prefix=(source.path==='/'?'':source.path)+'/'+source.name;
+ const descendants=source.type==='folder'?items.filter(x=>!x.deleted&&x.path.startsWith(prefix+'/')):[];
+ const baseName=source.name;let name=baseName;let n=1;
+ while(items.some(x=>!x.deleted&&x.path===destinationPath&&x.name.toLowerCase()===name.toLowerCase())){name=baseName.replace(/(\.[^.]+)$/,'')+' - Copy'+(n>1?' '+n:'')+(baseName.match(/(\.[^.]+)$/)?.[1]||'');n++}
+ const newPrefix=(destinationPath==='/'?'':destinationPath)+'/'+name;
+ const clones:VirtualEntry[]=[{...source,id:crypto.randomUUID(),name,path:destinationPath,modified:Date.now(),deleted:false},...descendants.map(x=>({...x,id:crypto.randomUUID(),path:newPrefix+x.path.slice(prefix.length),modified:Date.now(),deleted:false}))];
+ write([...items,...clones]);return true;
+}
+export function moveEntry(id:string,destinationPath:string){
+ const items=read();const source=items.find(x=>x.id===id&&!x.deleted);if(!source||source.path===destinationPath)return false;
+ const prefix=(source.path==='/'?'':source.path)+'/'+source.name;
+ if(source.type==='folder'&&destinationPath.startsWith(prefix))return false;
+ if(items.some(x=>!x.deleted&&x.path===destinationPath&&x.name.toLowerCase()===source.name.toLowerCase()))return false;
+ const nextPrefix=(destinationPath==='/'?'':destinationPath)+'/'+source.name;
+ items.forEach(x=>{if(x.id===id){x.path=destinationPath;x.modified=Date.now()}else if(source.type==='folder'&&x.path.startsWith(prefix+'/')){x.path=nextPrefix+x.path.slice(prefix.length);x.modified=Date.now()}});
+ write(items);return true;
+}
